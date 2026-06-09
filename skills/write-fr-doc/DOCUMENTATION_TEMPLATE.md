@@ -145,6 +145,31 @@ Descreva a estratégia. Exemplo: a rota `/v1/orders` é mantida para clientes le
 
 ---
 
+## Configuração
+
+Todas as variáveis de ambiente podem ser definidas em `.env` (veja `.env.example`). A tabela abaixo indica quais variáveis são utilizadas por cada workload do Makefile.
+
+> **Escopo dos workloads:** apenas targets que executam o projeto com argumentos ou jobs distintos (ex.: `server`, `requeue`, `migrate-up`). Comandos de geração (mocks, SQL, proto, etc.) e utilitários (lint, test) são omitidos.
+
+| Variável                | Padrão                       | Descrição                                                          | `server` | `requeue` | `migrate-up` |
+| ----------------------- | ---------------------------- | ------------------------------------------------------------------ | :------: | :-------: | :----------: |
+| `APP_ENV`               | `development`                | Ambiente de execução (`development`, `staging`, `production`)      |    ✓     |     ✓     |      ✓       |
+| `APP_PORT`              | `8080`                       | Porta HTTP do serviço                                              |    ✓     |     -     |      -       |
+| `APP_HOST`              | `0.0.0.0`                    | Host de bind do servidor                                           |    ✓     |     -     |      -       |
+| `LOG_LEVEL`             | `info`                       | Nível de log (`debug`, `info`, `warn`, `error`)                    |    ✓     |     ✓     |      -       |
+| `DATABASE_URL`          | —                            | Connection string do PostgreSQL                                    |    ✓     |     ✓     |      ✓       |
+| `DATABASE_MAX_CONNS`    | `10`                         | Máximo de conexões no pool do banco                                |    ✓     |     ✓     |      -       |
+| `REDIS_URL`             | `redis://localhost:6379`     | Connection string do Redis                                         |    ✓     |     ✓     |      -       |
+| `KAFKA_BROKERS`         | —                            | Lista de brokers Kafka separados por vírgula                       |    ✓     |     ✓     |      -       |
+| `KAFKA_CONSUMER_GROUP`  | `service-consumer`           | Consumer group dos workers Kafka                                   |    ✓     |     ✓     |      -       |
+| `OTEL_EXPORTER_ENDPOINT`| —                            | Endpoint do collector OpenTelemetry                                |    ✓     |     ✓     |      -       |
+
+> **Legenda:** `✓` = workload utiliza a variável; `-` = não aplicável.
+
+> Adicione ou remova colunas de workload conforme os targets de execução do `Makefile` do projeto.
+
+---
+
 ## Como Rodar Localmente
 
 ```bash
