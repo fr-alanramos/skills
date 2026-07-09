@@ -62,7 +62,7 @@ O agente carrega automaticamente as skills a partir deste caminho. Após o clone
 | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **teach**         | Ensina ao usuário uma nova skill ou conceito dentro do workspace. Stateful e multi-sessão: mantém `MISSION.md`, materiais de referência e registro de aprendizado.                 |
 | **write-a-skill** | Cria novas skills de agente com estrutura adequada, progressive disclosure e recursos bundled (scripts, referências, templates).                                                   |
-| **write-fr-doc**  | Gera documentação de serviços/APIs em PT-BR (termos técnicos em EN) com template estruturado. Analisa código-fonte e entrevista o usuário pelo contexto de negócio. Foco no "why". |
+| **write-fr-doc**  | Gera documentação estruturada de serviços/APIs em PT-BR (termos técnicos em EN) via análise de código + entrevista com o usuário. Foco no "why". Dispara ao documentar projeto, criar README, ou mencionar "documentação", "README", "docs". |
 
 ---
 
