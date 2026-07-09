@@ -80,6 +80,15 @@
       "pluginName": "mattpocock-skills",
       "installedAt": "2026-07-08T17:01:05.054Z",
       "updatedAt": "2026-07-08T17:01:05.054Z"
+    },
+    "logging-best-practices": {
+      "source": "boristane/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/boristane/agent-skills.git",
+      "skillPath": "skills/logging-best-practices/SKILL.md",
+      "skillFolderHash": "075c83b8bf75e6f7b7ac97b8cf752f819da7cdb7",
+      "installedAt": "2026-07-09T12:12:04.829Z",
+      "updatedAt": "2026-07-09T12:12:04.829Z"
     }
   },
   "dismissed": {
