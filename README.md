@@ -31,7 +31,8 @@ O agente carrega automaticamente as skills a partir deste caminho. Após o clone
 | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **golang-fr**   | Boas práticas Go: código limpo, concorrência (goroutines, channels, context, sync), generics, gRPC básico, testes (stdlib, testify, mockery) e layout de Clean Architecture (`internal/`).                                              |
 | **tdd**         | Desenvolvimento orientado a testes com ciclo red-green-refactor. Foco em testes de integração via interfaces públicas, fatias verticais (um teste → uma implementação → repete).                                                        |
-| **code-review** | Review de mudanças desde um ponto fixo (commit, branch, tag ou merge-base) em dois eixos — **Standards** (código segue os padrões do repo?) e **Spec** (código corresponde à issue/PRD?). Sub-agentes paralelos, resultado lado a lado. |
+| **code-review**                | Review de mudanças desde um ponto fixo (commit, branch, tag ou merge-base) em dois eixos — **Standards** (código segue os padrões do repo?) e **Spec** (código corresponde à issue/PRD?). Sub-agentes paralelos, resultado lado a lado. |
+| **logging-best-practices**     | Boas práticas de logging com foco em **wide events** (canonical log lines): um evento rico em contexto por requisição por serviço. Permite debugging e analytics poderosos. Inclui regras de estrutura, contexto, wide events e pitfalls. |
 
 ### Design & Decisões
 
