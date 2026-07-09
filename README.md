@@ -27,18 +27,21 @@ O agente carrega automaticamente as skills a partir deste caminho. Após o clone
 
 ### Desenvolvimento
 
-| Skill         | Descrição                                                                                                                                                                                  |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **golang-fr** | Boas práticas Go: código limpo, concorrência (goroutines, channels, context, sync), generics, gRPC básico, testes (stdlib, testify, mockery) e layout de Clean Architecture (`internal/`). |
-| **tdd**       | Desenvolvimento orientado a testes com ciclo red-green-refactor. Foco em testes de integração via interfaces públicas, fatias verticais (um teste → uma implementação → repete).           |
+| Skill           | Descrição                                                                                                                                                                                                                               |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **golang-fr**   | Boas práticas Go: código limpo, concorrência (goroutines, channels, context, sync), generics, gRPC básico, testes (stdlib, testify, mockery) e layout de Clean Architecture (`internal/`).                                              |
+| **tdd**         | Desenvolvimento orientado a testes com ciclo red-green-refactor. Foco em testes de integração via interfaces públicas, fatias verticais (um teste → uma implementação → repete).                                                        |
+| **code-review** | Review de mudanças desde um ponto fixo (commit, branch, tag ou merge-base) em dois eixos — **Standards** (código segue os padrões do repo?) e **Spec** (código corresponde à issue/PRD?). Sub-agentes paralelos, resultado lado a lado. |
 
 ### Design & Decisões
 
-| Skill                             | Descrição                                                                                                                                                               |
-| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **grill-me**                      | Entrevista implacável sobre seu plano ou design. Explora cada ramo da árvore de decisão até haver entendimento compartilhado. Perguntas uma a uma.                      |
-| **grill-with-docs**               | Igual ao grill-me, mas confronta seu plano contra o domínio do projeto (CONTEXT.md, ADRs) e atualiza documentação conforme decisões se cristalizam.                     |
-| **improve-codebase-architecture** | Encontra oportunidades de aprofundamento arquitetural — refatorações que transformam módulos rasos em profundos. Usa linguagem de domínio do projeto para nomear seams. |
+| Skill                             | Descrição                                                                                                                                                                                                                                  |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **grill-me**                      | Entrevista implacável sobre seu plano ou design. Explora cada ramo da árvore de decisão até haver entendimento compartilhado. Perguntas uma a uma.                                                                                         |
+| **grill-with-docs**               | Igual ao grill-me, mas confronta seu plano contra o domínio do projeto (CONTEXT.md, ADRs) e atualiza documentação conforme decisões se cristalizam.                                                                                        |
+| **grilling**                      | Entrevista implacável sobre plano ou design para stress-test antes de construir. Percorre cada ramo da árvore de decisão, uma pergunta por vez, com resposta recomendada. Dispara em frases com "grill".                                   |
+| **improve-codebase-architecture** | Encontra oportunidades de aprofundamento arquitetural — refatorações que transformam módulos rasos em profundos. Usa linguagem de domínio do projeto para nomear seams.                                                                    |
+| **domain-modeling**               | Constrói e afia o modelo de domínio do projeto. Desafia termos, inventa cenários de borda e escreve glossário (`CONTEXT.md`) e decisões (`docs/adr/`) assim que cristalizam. Disciplina ativa — muda o modelo, não só consome vocabulário. |
 
 ### OpenSpec — Workflow de Mudanças
 
@@ -53,31 +56,18 @@ O agente carrega automaticamente as skills a partir deste caminho. Após o clone
 
 > As skills OpenSpec requerem o CLI `openspec` instalado. Instale com `npm install -g @fission-ai/openspec` (consulte o [repositório oficial](https://github.com/Fission-AI/OpenSpec)).
 
+### Ensino & Documentação
+
+| Skill             | Descrição                                                                                                                                                                          |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **teach**         | Ensina ao usuário uma nova skill ou conceito dentro do workspace. Stateful e multi-sessão: mantém `MISSION.md`, materiais de referência e registro de aprendizado.                 |
+| **write-a-skill** | Cria novas skills de agente com estrutura adequada, progressive disclosure e recursos bundled (scripts, referências, templates).                                                   |
+| **write-fr-doc**  | Gera documentação de serviços/APIs em PT-BR (termos técnicos em EN) com template estruturado. Analisa código-fonte e entrevista o usuário pelo contexto de negócio. Foco no "why". |
+
 ---
-
-## Estrutura do Repositório
-
-```
-├── skills/
-│   ├── caveman/              → SKILL.md
-│   ├── caveman-commit/       → SKILL.md
-│   ├── caveman-help/         → SKILL.md
-│   ├── caveman-review/       → SKILL.md
-│   ├── golang-fr/            → SKILL.md + references/
-│   ├── grill-me/             → SKILL.md
-│   ├── grill-with-docs/      → SKILL.md
-│   ├── improve-codebase-architecture/ → SKILL.md + LANGUAGE.md
-│   ├── openspec-explore/     → SKILL.md
-│   ├── openspec-propose/     → SKILL.md
-│   ├── openspec-apply-change/ → SKILL.md
-│   ├── openspec-archive-change/ → SKILL.md
-│   └── tdd/                  → SKILL.md + tests.md + mocking.md
-├── .skill-lock.json
-└── README.md
-```
 
 ## Uso
 
-As skills são carregadas automaticamente pelo agente quando o contexto da conversa corresponde à descrição da skill. Você também pode invocá-las explicitamente com comandos como `/caveman`, `/grill-me`, `/tdd`, etc.
+As skills são carregadas automaticamente pelo agente quando o contexto da conversa corresponde à descrição da skill. Você também pode invocá-las explicitamente com comandos como `/caveman`, `/grill-me`, `/tdd`, `/teach`, etc.
 
 Para ajuda rápida sobre os modos caveman: `/caveman-help`
