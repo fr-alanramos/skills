@@ -16,23 +16,27 @@ O agente carrega automaticamente as skills a partir deste caminho. Após o clone
 
 ## Skills
 
-### Comunicação
+### Ponytail
 
-| Skill              | Descrição                                                                                                                                                                               |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **caveman**        | Modo de comunicação ultra-comprimido. Reduz uso de tokens em ~75% mantendo precisão técnica. Níveis: `lite`, `full` (padrão), `ultra`, `wenyan-lite`, `wenyan-full`, `wenyan-ultra`.    |
-| **caveman-commit** | Gerador de mensagens de commit ultra-enxutas no formato [Conventional Commits](https://www.conventionalcommits.org/). Assunto ≤50 caracteres. Corpo só quando o "porquê" não for óbvio. |
-| **caveman-help**   | Cartão de referência rápida para todos os modos, skills e comandos do ecossistema caveman. Exibição única, não persistente.                                                             |
-| **caveman-review** | Comentários de code review ultra-comprimidos. Uma linha por achado: localização, problema, correção. Corta ruído e preserva o sinal acionável.                                          |
+Modo de desenvolvimento preguiçoso: a solução mais simples que funciona. YAGNI, stdlib antes de código custom, uma linha antes de cinquenta. Níveis: `lite`, `full` (padrão), `ultra`.
+
+| Skill               | Descrição                                                                                                                                                                                                                  |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **ponytail**        | Força a solução mais curta que funciona. Questiona se a tarefa precisa existir, prioriza stdlib e features nativas antes de dependências. Ativo em qualquer tarefa de código.                                             |
+| **ponytail-review** | Code review focado em over-engineering. Uma linha por achado: localização, o que cortar, o que substitui. Complementa review de correção — caça só complexidade desnecessária.                                              |
+| **ponytail-audit**  | Auditoria de over-engineering em todo o repositório. Lista ranqueada do que deletar, simplificar ou trocar por stdlib/native. Relatório único, não aplica correções.                                                        |
+| **ponytail-debt**   | Coleta comentários `ponytail:` do código em um ledger de dívida técnica deliberada — atalhos marcados com teto e caminho de upgrade, para não virarem "depois nunca".                                                      |
+| **ponytail-gain**   | Scoreboard de impacto medido: menos código, menos custo, mais velocidade (medianas de benchmark). Exibição única, não persistente.                                                                                          |
+| **ponytail-help**   | Cartão de referência rápida para todos os modos, skills e comandos do ecossistema ponytail. Exibição única, não persistente.                                                                                                 |
 
 ### Desenvolvimento
 
-| Skill           | Descrição                                                                                                                                                                                                                               |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **golang-fr**   | Boas práticas Go: código limpo, concorrência (goroutines, channels, context, sync), generics, gRPC básico, testes (stdlib, testify, mockery) e layout de Clean Architecture (`internal/`).                                              |
-| **tdd**         | Desenvolvimento orientado a testes com ciclo red-green-refactor. Foco em testes de integração via interfaces públicas, fatias verticais (um teste → uma implementação → repete).                                                        |
-| **code-review**                | Review de mudanças desde um ponto fixo (commit, branch, tag ou merge-base) em dois eixos — **Standards** (código segue os padrões do repo?) e **Spec** (código corresponde à issue/PRD?). Sub-agentes paralelos, resultado lado a lado. |
-| **logging-best-practices**     | Boas práticas de logging com foco em **wide events** (canonical log lines): um evento rico em contexto por requisição por serviço. Permite debugging e analytics poderosos. Inclui regras de estrutura, contexto, wide events e pitfalls. |
+| Skill                      | Descrição                                                                                                                                                                                                                                  |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **golang-fr**              | Boas práticas Go: código limpo, concorrência (goroutines, channels, context, sync), generics, gRPC básico, testes (stdlib, testify, mockery) e layout de Clean Architecture (`internal/`).                                                 |
+| **tdd**                    | Desenvolvimento orientado a testes com ciclo red-green-refactor. Foco em testes de integração via interfaces públicas, fatias verticais (um teste → uma implementação → repete).                                                           |
+| **code-review**            | Review de mudanças desde um ponto fixo (commit, branch, tag ou merge-base) em dois eixos — **Standards** (código segue os padrões do repo?) e **Spec** (código corresponde à issue/PRD?). Sub-agentes paralelos, resultado lado a lado.    |
+| **logging-best-practices** | Boas práticas de logging com foco em **wide events** (canonical log lines): um evento rico em contexto por requisição por serviço. Permite debugging e analytics poderosos. Inclui regras de estrutura, contexto, wide events e pitfalls. |
 
 ### Design & Decisões
 
@@ -67,8 +71,38 @@ O agente carrega automaticamente as skills a partir deste caminho. Após o clone
 
 ---
 
+## Estrutura do Repositório
+
+```
+├── skills/
+│   ├── ponytail/                      → SKILL.md
+│   ├── ponytail-audit/                → SKILL.md
+│   ├── ponytail-debt/                 → SKILL.md
+│   ├── ponytail-gain/                 → SKILL.md
+│   ├── ponytail-help/                 → SKILL.md
+│   ├── ponytail-review/               → SKILL.md
+│   ├── code-review/                   → SKILL.md
+│   ├── domain-modeling/               → SKILL.md + ADR-FORMAT.md + CONTEXT-FORMAT.md
+│   ├── golang-fr/                     → SKILL.md + references/
+│   ├── grill-me/                      → SKILL.md
+│   ├── grill-with-docs/               → SKILL.md
+│   ├── grilling/                      → SKILL.md
+│   ├── improve-codebase-architecture/ → SKILL.md + DEEPENING.md + INTERFACE-DESIGN.md + LANGUAGE.md
+│   ├── logging-best-practices/        → SKILL.md + rules/ (context.md, pitfalls.md, structure.md, wide-events.md)
+│   ├── openspec-apply-change/         → SKILL.md
+│   ├── openspec-archive-change/       → SKILL.md
+│   ├── openspec-explore/              → SKILL.md
+│   ├── openspec-propose/              → SKILL.md
+│   ├── tdd/                           → SKILL.md + tests.md + mocking.md
+│   ├── teach/                         → SKILL.md + *-FORMAT.md (MISSION/GLOSSARY/LEARNING-RECORD/RESOURCES)
+│   ├── write-a-skill/                 → SKILL.md
+│   └── write-fr-doc/                  → SKILL.md + DOCUMENTATION_TEMPLATE.md + WORKFLOW_TEMPLATE.md
+├── .skill-lock.json
+└── README.md
+```
+
 ## Uso
 
-As skills são carregadas automaticamente pelo agente quando o contexto da conversa corresponde à descrição da skill. Você também pode invocá-las explicitamente com comandos como `/caveman`, `/grill-me`, `/tdd`, `/teach`, etc.
+As skills são carregadas automaticamente pelo agente quando o contexto da conversa corresponde à descrição da skill. Você também pode invocá-las explicitamente com comandos como `/ponytail`, `/grill-me`, `/tdd`, `/teach`, etc.
 
-Para ajuda rápida sobre os modos caveman: `/caveman-help`
+Para ajuda rápida sobre os modos ponytail: `/ponytail-help`
