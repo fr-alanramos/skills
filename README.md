@@ -29,6 +29,52 @@ Modo de desenvolvimento preguiçoso: a solução mais simples que funciona. YAGN
 | **ponytail-gain**   | Scoreboard de impacto medido: menos código, menos custo, mais velocidade (medianas de benchmark). Exibição única, não persistente.                                                                                          |
 | **ponytail-help**   | Cartão de referência rápida para todos os modos, skills e comandos do ecossistema ponytail. Exibição única, não persistente.                                                                                                 |
 
+### Engineering Workflow — [Matt Pocock](https://github.com/mattpocock/skills)
+
+Workflow de engenharia orientado a issues: planejar, especificar, quebrar em tickets, triar, implementar e repassar entre sessões de agente. Rode `/setup-skills` uma vez por repositório antes das demais — configura issue tracker, labels de triage e layout de docs de domínio.
+
+| Skill                         | Descrição                                                                                                                                                                                                                       |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **setup-skills**              | Configura o repositório para as engineering skills: issue tracker (GitHub, GitLab ou markdown local), vocabulário de labels de triage e layout de `CONTEXT.md`/ADRs. Rode uma vez antes das demais.                              |
+| **wayfinder**                 | Planeja um bloco de trabalho grande — maior que uma sessão de agente — como mapa de tickets de decisão no issue tracker. Resolve um ticket por vez até o caminho até o destino ficar claro.                                     |
+| **to-spec**                   | Transforma a conversa atual em spec e publica no issue tracker. Síntese do que já foi discutido — sem entrevista.                                                                                                               |
+| **to-tickets**                | Quebra plano, spec ou conversa em tickets tracer-bullet (fatias verticais), cada um declarando dependências de bloqueio. Publica no tracker configurado.                                                                          |
+| **triage**                    | Move issues (e PRs externos, quando configurado) por uma máquina de estados de triage: categorizar, verificar, grill se necessário, escrever briefs prontos para agente.                                                        |
+| **implement**                 | Implementa trabalho descrito em spec ou tickets. Usa `/tdd` nos seams acordados, roda checks, `/code-review` ao final e commita na branch atual.                                                                                |
+| **handoff**                   | Compacta a conversa atual em documento de handoff para outro agente continuar. Referencia artefatos existentes em vez de duplicar conteúdo.                                                                                     |
+| **prototype**                 | Protótipo descartável para responder uma pergunta de design — sanity-check de state model/lógica ou exploração de UI.                                                                                                          |
+| **research**                  | Investiga uma pergunta contra fontes primárias confiáveis e captura achados em Markdown no repo. Delega leitura a um agente em background.                                                                                      |
+| **diagnosing-bugs**           | Loop de diagnóstico para bugs difíceis e regressões de performance. Constrói feedback loop apertado, bisecta hipóteses, instrumenta. Dispara em "diagnose", "debug this" ou relatos de falha/lentidão.                          |
+| **resolving-merge-conflicts** | Resolve conflitos de merge/rebase em andamento. Entende intent de cada lado pelas fontes primárias, preserva ambos quando possível, roda checks e finaliza sem `--abort`.                                                       |
+
+#### Fluxo principal
+
+Rode `/setup-skills` uma vez por repositório antes de qualquer fluxo abaixo.
+
+O autor define dois caminhos equivalentes a partir da fase de planejamento — escolha conforme o tamanho e a clareza do trabalho:
+
+**Trabalho grande, com decisões ainda nebulosas** — o destino não cabe numa sessão e o caminho ainda não está claro:
+
+```
+wayfinder → to-spec → to-tickets → implement → code-review
+```
+
+**Plano ou design a afiar, com docs de domínio junto** — você já tem uma direção, mas precisa stress-testar decisões e cristalizar glossário/ADRs antes de especificar:
+
+```
+grill-with-docs → to-spec → to-tickets → implement → code-review
+```
+
+| Etapa | O que acontece |
+| ----- | -------------- |
+| **wayfinder** ou **grill-with-docs** | Planeja decisões (wayfinder) ou afia o design e atualiza docs de domínio (grill-with-docs). |
+| **to-spec** | Sintetiza a conversa em spec e publica no issue tracker. |
+| **to-tickets** | Quebra a spec em tickets tracer-bullet com dependências de bloqueio. |
+| **implement** | Implementa ticket a ticket; usa `/tdd` nos seams acordados. |
+| **code-review** | Review final em dois eixos — Standards e Spec. |
+
+As demais skills do bloco (`triage`, `handoff`, `prototype`, `research`, `diagnosing-bugs`, `resolving-merge-conflicts`) entram quando o contexto pede — triagem de issues, repasse entre sessões, validação de design, pesquisa ou correção de bugs — mas não fazem parte do fluxo linear acima.
+
 ### Desenvolvimento
 
 | Skill                      | Descrição                                                                                                                                                                                                                                  |
@@ -42,32 +88,21 @@ Modo de desenvolvimento preguiçoso: a solução mais simples que funciona. YAGN
 
 | Skill                             | Descrição                                                                                                                                                                                                                                  |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **codebase-design**               | Vocabulário compartilhado para projetar módulos profundos (deep modules): muito comportamento atrás de interface pequena, em seam limpo e testável. Usado ao desenhar interfaces, achar oportunidades de deepening ou decidir onde cortar. |
 | **grill-me**                      | Entrevista implacável sobre seu plano ou design. Explora cada ramo da árvore de decisão até haver entendimento compartilhado. Perguntas uma a uma.                                                                                         |
 | **grill-with-docs**               | Igual ao grill-me, mas confronta seu plano contra o domínio do projeto (CONTEXT.md, ADRs) e atualiza documentação conforme decisões se cristalizam.                                                                                        |
 | **grilling**                      | Entrevista implacável sobre plano ou design para stress-test antes de construir. Percorre cada ramo da árvore de decisão, uma pergunta por vez, com resposta recomendada. Dispara em frases com "grill".                                   |
-| **improve-codebase-architecture** | Encontra oportunidades de aprofundamento arquitetural — refatorações que transformam módulos rasos em profundos. Usa linguagem de domínio do projeto para nomear seams.                                                                    |
+| **improve-codebase-architecture** | Escaneia o codebase por oportunidades de deepening, apresenta relatório HTML visual e faz grill sobre a que você escolher.                                                                                                                 |
 | **domain-modeling**               | Constrói e afia o modelo de domínio do projeto. Desafia termos, inventa cenários de borda e escreve glossário (`CONTEXT.md`) e decisões (`docs/adr/`) assim que cristalizam. Disciplina ativa — muda o modelo, não só consome vocabulário. |
-
-### OpenSpec — Workflow de Mudanças
-
-**[OpenSpec](https://github.com/Fission-AI/OpenSpec)** é um workflow spec-driven para agentes de IA. A ideia é que cada mudança no código seja precedida por uma proposta com artefatos estruturados: `proposal.md` (o quê e porquê), `design.md` (como), `specs/` (especificações detalhadas) e `tasks.md` (passos de implementação). O CLI gerencia o ciclo de vida: explorar → propor → implementar → arquivar.
-
-| Skill                       | Descrição                                                                                                                                                    |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **openspec-explore**        | Modo exploração — parceiro de pensamento para explorar ideias, investigar problemas e clarificar requisitos. Sem código, só raciocínio.                      |
-| **openspec-propose**        | Propõe uma nova mudança com todos os artefatos gerados de uma vez: `proposal.md` (o quê e porquê), `design.md` (como), `tasks.md` (passos de implementação). |
-| **openspec-apply-change**   | Implementa tarefas de uma mudança OpenSpec existente, seguindo `tasks.md`.                                                                                   |
-| **openspec-archive-change** | Finaliza e arquiva uma mudança concluída no workflow experimental.                                                                                           |
-
-> As skills OpenSpec requerem o CLI `openspec` instalado. Instale com `npm install -g @fission-ai/openspec` (consulte o [repositório oficial](https://github.com/Fission-AI/OpenSpec)).
 
 ### Ensino & Documentação
 
-| Skill             | Descrição                                                                                                                                                                          |
-| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **teach**         | Ensina ao usuário uma nova skill ou conceito dentro do workspace. Stateful e multi-sessão: mantém `MISSION.md`, materiais de referência e registro de aprendizado.                 |
-| **write-a-skill** | Cria novas skills de agente com estrutura adequada, progressive disclosure e recursos bundled (scripts, referências, templates).                                                   |
-| **write-fr-doc**  | Gera documentação estruturada de serviços/APIs em PT-BR (termos técnicos em EN) via análise de código + entrevista com o usuário. Foco no "why". Dispara ao documentar projeto, criar README, ou mencionar "documentação", "README", "docs". |
+| Skill                     | Descrição                                                                                                                                                                          |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **teach**                 | Ensina ao usuário uma nova skill ou conceito dentro do workspace. Stateful e multi-sessão: mantém `MISSION.md`, materiais de referência e registro de aprendizado.                 |
+| **write-a-skill**         | Cria novas skills de agente com estrutura adequada, progressive disclosure e recursos bundled (scripts, referências, templates).                                                   |
+| **writing-great-skills**  | Referência para escrever e editar skills bem — vocabulário e princípios que tornam uma skill previsível (model-invoked vs user-invoked, context load, etc.).                         |
+| **write-fr-doc**          | Gera documentação estruturada de serviços/APIs em PT-BR (termos técnicos em EN) via análise de código + entrevista com o usuário. Foco no "why". Dispara ao documentar projeto, criar README, ou mencionar "documentação", "README", "docs". |
 
 ---
 
@@ -81,28 +116,39 @@ Modo de desenvolvimento preguiçoso: a solução mais simples que funciona. YAGN
 │   ├── ponytail-gain/                 → SKILL.md
 │   ├── ponytail-help/                 → SKILL.md
 │   ├── ponytail-review/               → SKILL.md
-│   ├── code-review/                   → SKILL.md
-│   ├── domain-modeling/               → SKILL.md + ADR-FORMAT.md + CONTEXT-FORMAT.md
+│   ├── setup-skills/                  → SKILL.md + issue-tracker-*.md, triage-labels.md, domain.md + agents/
+│   ├── wayfinder/                     → SKILL.md + agents/
+│   ├── to-spec/                       → SKILL.md + agents/
+│   ├── to-tickets/                    → SKILL.md + agents/
+│   ├── triage/                        → SKILL.md + AGENT-BRIEF.md, OUT-OF-SCOPE.md + agents/
+│   ├── implement/                     → SKILL.md + agents/
+│   ├── handoff/                       → SKILL.md + agents/
+│   ├── prototype/                     → SKILL.md + LOGIC.md, UI.md + agents/
+│   ├── research/                      → SKILL.md + agents/
+│   ├── diagnosing-bugs/               → SKILL.md + scripts/ + agents/
+│   ├── resolving-merge-conflicts/     → SKILL.md + agents/
+│   ├── codebase-design/               → SKILL.md + DEEPENING.md, DESIGN-IT-TWICE.md + agents/
+│   ├── code-review/                   → SKILL.md + agents/
+│   ├── domain-modeling/               → SKILL.md + ADR-FORMAT.md, CONTEXT-FORMAT.md + agents/
 │   ├── golang-fr/                     → SKILL.md + references/
-│   ├── grill-me/                      → SKILL.md
-│   ├── grill-with-docs/               → SKILL.md
-│   ├── grilling/                      → SKILL.md
-│   ├── improve-codebase-architecture/ → SKILL.md + DEEPENING.md + INTERFACE-DESIGN.md + LANGUAGE.md
+│   ├── grill-me/                      → SKILL.md + agents/
+│   ├── grill-with-docs/               → SKILL.md + agents/
+│   ├── grilling/                      → SKILL.md + agents/
+│   ├── improve-codebase-architecture/ → SKILL.md + HTML-REPORT.md + agents/
 │   ├── logging-best-practices/        → SKILL.md + rules/ (context.md, pitfalls.md, structure.md, wide-events.md)
-│   ├── openspec-apply-change/         → SKILL.md
-│   ├── openspec-archive-change/       → SKILL.md
-│   ├── openspec-explore/              → SKILL.md
-│   ├── openspec-propose/              → SKILL.md
-│   ├── tdd/                           → SKILL.md + tests.md + mocking.md
-│   ├── teach/                         → SKILL.md + *-FORMAT.md (MISSION/GLOSSARY/LEARNING-RECORD/RESOURCES)
+│   ├── tdd/                           → SKILL.md + tests.md, mocking.md + agents/
+│   ├── teach/                         → SKILL.md + *-FORMAT.md (MISSION/GLOSSARY/LEARNING-RECORD/RESOURCES) + agents/
 │   ├── write-a-skill/                 → SKILL.md
-│   └── write-fr-doc/                  → SKILL.md + DOCUMENTATION_TEMPLATE.md + WORKFLOW_TEMPLATE.md
+│   ├── writing-great-skills/          → SKILL.md + GLOSSARY.md + agents/
+│   └── write-fr-doc/                  → SKILL.md + DOCUMENTATION_TEMPLATE.md, WORKFLOW_TEMPLATE.md
 ├── .skill-lock.json
 └── README.md
 ```
 
 ## Uso
 
-As skills são carregadas automaticamente pelo agente quando o contexto da conversa corresponde à descrição da skill. Você também pode invocá-las explicitamente com comandos como `/ponytail`, `/grill-me`, `/tdd`, `/teach`, etc.
+As skills são carregadas automaticamente pelo agente quando o contexto da conversa corresponde à descrição da skill. Você também pode invocá-las explicitamente com comandos como `/ponytail`, `/setup-skills`, `/implement`, `/wayfinder`, `/tdd`, etc.
 
 Para ajuda rápida sobre os modos ponytail: `/ponytail-help`
+
+Para configurar o workflow de engineering pela primeira vez em um repositório: `/setup-skills`
